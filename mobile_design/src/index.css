@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "./fonts/faces.css";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+@keyframes startup-exit {
+  0%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes paper-assembly {
+  0%,
+  14% {
+    opacity: 0;
+    transform: translateY(45px) scale(0.75);
+    clip-path: inset(45% 0 45% 0);
+  }
+  32% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  54%,
+  75% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-25px) scale(1.12);
+  }
+}
+@keyframes word-reveal {
+  0%,
+  53% {
+    transform: translateY(110%);
+  }
+  75%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .startup {
+    animation: startup-exit 2.8s both;
+  }
+  .startup-sculpture {
+    animation: paper-assembly 2.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .startup-wordmark {
+    animation: word-reveal 2.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .startup[data-playing="false"],
+  .startup[data-playing="false"] .startup-sculpture,
+  .startup[data-playing="false"] .startup-wordmark {
+    animation-play-state: paused;
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
